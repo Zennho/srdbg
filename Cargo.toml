@@ -1,0 +1,20 @@
+[package]
+name = "srdbg"
+version = "0.1.0"
+edition = "2021"
+description = "跨平台 Rust 串口调试助手"
+
+[dependencies]
+eframe = "0.29"
+egui = "0.29"
+serialport = "4.6"
+chrono = "0.4"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+rfd = "0.15"
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+strip = true
