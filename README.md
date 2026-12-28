@@ -1,5 +1,8 @@
 # SRDBG — 跨平台 Rust 串口调试助手
 
+[![CI](https://github.com/Zennho/srdbg/actions/workflows/ci.yml/badge.svg)](https://github.com/Zennho/srdbg/actions/workflows/ci.yml)
+[![Release](https://github.com/Zennho/srdbg/actions/workflows/release.yml/badge.svg)](https://github.com/Zennho/srdbg/actions/workflows/release.yml)
+
 基于 `eframe` / `egui` 与 `serialport` 开发的轻量级跨平台串口调试助手，支持 **macOS / Windows / Linux**。
 
 ## 界面预览
@@ -38,4 +41,15 @@ cargo build --release
 
 ```bash
 sudo apt install libudev-dev pkg-config libgtk-3-dev libxcb-render0-dev libxcb-shape0-dev libxcb-xfixes0-dev libxkbcommon-dev
+```
+
+## 自动构建与发布
+
+仓库已配置 GitHub Actions 工作流：
+- **CI（`.github/workflows/ci.yml`）**：每次推送或提交 PR 到 `main` 时，自动在 Linux、macOS、Windows 上运行单元测试与 Release 编译。
+- **Release（`.github/workflows/release.yml`）**：推送 `v*` 版本标签时，自动打包 **macOS (Apple Silicon & Intel)**、**Windows (x86_64)**、**Linux (x86_64)** 二进制压缩包与 `SHA256SUMS.txt` 并发布到 [GitHub Releases](https://github.com/Zennho/srdbg/releases)：
+
+```bash
+git tag v0.1.0
+git push origin v0.1.0
 ```
